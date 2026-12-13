@@ -190,6 +190,17 @@ export async function getCeremonyById(id: number) {
                     teamName: true,
                 },
             },
+            estimateItems: {
+                orderBy: (items, { asc }) => [asc(items.id)],
+                with: {
+                    product: {
+                        columns: {
+                            name: true,
+                        },
+                    },
+                },
+            },
+            invoice: true,
         },
     });
 }
