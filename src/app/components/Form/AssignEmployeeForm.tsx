@@ -5,6 +5,7 @@ import { assignEmployeeToTeamAction } from "@/actions/teamActions";
 import type { SimpleEmployee } from "@/types/employeeTypes";
 import { FormError } from "./UI/FormError";
 import { SubmitBtn } from "./UI/SubmitBtn";
+import { formatFullName } from "@/utils/formatFullName";
 
 type AssignEmployeeFormProps = {
   teamId: number;
@@ -51,7 +52,7 @@ export function AssignEmployeeForm({
 
           {employees.map((employee) => (
             <option key={employee.id} value={employee.id}>
-              {employee.firstName} {employee.lastName}
+              {formatFullName(employee)}
             </option>
           ))}
         </select>

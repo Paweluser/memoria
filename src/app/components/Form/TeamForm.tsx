@@ -7,6 +7,7 @@ import { SimpleEmployee } from "@/types/employeeTypes";
 import { Input } from "./UI/Input";
 import { SubmitBtn } from "./UI/SubmitBtn";
 import { FormError } from "./UI/FormError";
+import { formatFullName } from "@/utils/formatFullName";
 
 type TeamFormProps = {
   team?: SimpleTeam;
@@ -56,7 +57,7 @@ export function TeamForm({ team, employees = [] }: TeamFormProps) {
                   name="employeeIds"
                   value={employee.id}
                 />
-                {employee.firstName} {employee.lastName}
+                {formatFullName(employee)}
               </label>
             ))
           ) : (

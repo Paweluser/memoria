@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Pencil } from "lucide-react";
 import { ConfirmDeleteForm } from "@/app/components/Form/ConfirmDeleteForm";
 import { deleteTransportAction } from "@/actions/transportActions";
+import { formatFullName } from "@/utils/formatFullName";
 
 type TransportTableProps = {
   data: TransportTableData;
@@ -38,14 +39,10 @@ export function TransportTable({ data, canEdit = false }: TransportTableProps) {
               <td>{transport.transportTo}</td>
               <td>{transport.clientPhoneNumber}</td>
               <td>
-                {transport.manager
-                  ? `${transport.manager.firstName} ${transport.manager.lastName}`
-                  : "Brak"}
+                {formatFullName(transport.manager)}
               </td>
               <td>
-                {transport.employee
-                  ? `${transport.employee.firstName} ${transport.employee.lastName}`
-                  : "Brak"}
+                {formatFullName(transport.employee)}
               </td>
               {canEdit && (
                 <>

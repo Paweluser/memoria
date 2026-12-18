@@ -11,6 +11,7 @@ import {
   createTransportAction,
   updateTransportAction,
 } from "@/actions/transportActions";
+import { formatFullName } from "@/utils/formatFullName";
 
 type TransportFormProps = {
   employees: SimpleEmployee[];
@@ -81,7 +82,7 @@ export function TransportForm({ employees, transport }: TransportFormProps) {
             <option value="">Brak / Wybierz później</option>
             {employees.map((emp) => (
               <option key={emp.id} value={emp.id}>
-                {emp.firstName} {emp.lastName}
+                {formatFullName(emp)}
               </option>
             ))}
           </select>
@@ -104,7 +105,7 @@ export function TransportForm({ employees, transport }: TransportFormProps) {
             <option value="">Brak / Wybierz później</option>
             {employees.map((emp) => (
               <option key={emp.id} value={emp.id}>
-                {emp.firstName} {emp.lastName}
+                {formatFullName(emp)}
               </option>
             ))}
           </select>

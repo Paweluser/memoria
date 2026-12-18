@@ -6,6 +6,8 @@ import { getCeremoniesDashboardData } from "@/db/queries/ceremony";
 import { requireUser } from "@/db/session";
 import { formatDate } from "@/utils/formatDate";
 import { dashboardCards } from "@/constants/DashboardCards";
+import { formatFullName } from "@/utils/formatFullName";
+import { formatTime } from "@/utils/formatTime";
 
 export default async function DashboardPage() {
   await requireUser();
@@ -46,14 +48,12 @@ export default async function DashboardPage() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="min-w-0 font-medium wrap-break-word">
-                      {ceremony.deceased
-                        ? `${ceremony.deceased.firstName} ${ceremony.deceased.lastName}`
-                        : "Brak danych zmarłego"}
+                      {formatFullName(ceremony.deceased, "Brak danych zmarłego")}
                     </p>
                     <p className="text-sm">
                       {formatDate(ceremony.funeralDate)}
                       {" · "}
-                      {ceremony.funeralTime?.slice(0, 5) || "Godzina nieustalona"}
+                      {formatTime(ceremony.funeralTime, "Godzina nieustalona")}
                     </p>
                   </div>
                   <p className="mt-2 text-sm">

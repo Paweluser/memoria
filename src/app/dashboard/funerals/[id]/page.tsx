@@ -17,6 +17,8 @@ import { getInvoiceStatus } from "@/utils/getInvoiceStatus";
 import { parseId } from "@/utils/parseId";
 import { DetailSection } from "@/app/components/Details/DetailSection";
 import { DetailRow } from "@/app/components/Details/DetailRow";
+import { formatFullName } from "@/utils/formatFullName";
+import { formatTime } from "@/utils/formatTime";
 
 type FuneralDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -63,11 +65,7 @@ export default async function FuneralDetailsPage({
     <>
       <PageHeader
         title="Szczegóły pogrzebu"
-        description={
-          funeral.deceased
-            ? `${funeral.deceased.firstName} ${funeral.deceased.lastName}`
-            : "Brak danych zmarłego."
-        }
+        description={formatFullName(funeral.deceased, "Brak danych zmarłego.")}
       />
 
       <div className="divide-y divide-(--table-border) wrap-break-word">
@@ -75,7 +73,7 @@ export default async function FuneralDetailsPage({
           {funeral.deceased ? (
             <>
               <DetailRow label="Imię i nazwisko">
-                {funeral.deceased.firstName} {funeral.deceased.lastName}
+                {formatFullName(funeral.deceased)}
               </DetailRow>
               <DetailRow label="Data urodzenia">
                 {funeral.deceased.birthDate}
@@ -97,7 +95,7 @@ export default async function FuneralDetailsPage({
           {funeral.client ? (
             <>
               <DetailRow label="Imię i nazwisko">
-                {funeral.client.firstName} {funeral.client.lastName}
+                {formatFullName(funeral.client)}
               </DetailRow>
               <DetailRow label="Telefon">{funeral.client.phone}</DetailRow>
               <DetailRow label="Adres">{clientAddress || "Nie podano"}</DetailRow>
@@ -117,13 +115,13 @@ export default async function FuneralDetailsPage({
           <DetailRow label="Miasto">{funeral.city}</DetailRow>
           <DetailRow label="Data">{funeral.funeralDate}</DetailRow>
           <DetailRow label="Godzina ceremonii">
-            {funeral.funeralTime?.slice(0, 5) || "Nie podano"}
+            {formatTime(funeral.funeralTime)}
           </DetailRow>
           <DetailRow label="Wprowadzenie">
-            {funeral.bringingInTime?.slice(0, 5) || "Nie podano"}
+            {formatTime(funeral.bringingInTime)}
           </DetailRow>
           <DetailRow label="Pożegnanie">
-            {funeral.gatheringTime?.slice(0, 5) || "Nie podano"}
+            {formatTime(funeral.gatheringTime)}
           </DetailRow>
           <DetailRow label="Rodzaj pochówku">{funeral.burialType}</DetailRow>
           <DetailRow label="Zespół">

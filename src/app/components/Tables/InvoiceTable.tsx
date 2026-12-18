@@ -3,6 +3,7 @@ import { invoiceStatuses } from "@/constants/InvoiceStatuses";
 import { formatDate } from "@/utils/formatDate";
 import { formatCurrency } from "@/utils/formatCurrency";
 import { getInvoiceStatus } from "@/utils/getInvoiceStatus";
+import { formatFullName } from "@/utils/formatFullName";
 
 type InvoiceTableProps = {
   data: InvoiceTableData;
@@ -48,16 +49,12 @@ export function InvoiceTable({ data }: InvoiceTableProps) {
                   <td>{invoice.invoiceNumber}</td>
 
                   <td>
-                    {client
-                      ? client.companyName ||
-                        `${client.firstName} ${client.lastName}`
-                      : "Brak danych"}
+                    {client?.companyName ||
+                      formatFullName(client, "Brak danych")}
                   </td>
 
                   <td>
-                    {deceased
-                      ? `${deceased.firstName} ${deceased.lastName}`
-                      : "Brak danych"}
+                    {formatFullName(deceased, "Brak danych")}
                   </td>
 
                   <td>{formatDate(invoice.issueDate)}</td>
