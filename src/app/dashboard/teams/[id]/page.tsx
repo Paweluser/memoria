@@ -8,6 +8,7 @@ import { getTeamDetails } from "@/db/queries/team";
 import { getEmployeeList } from "@/db/queries/employee";
 import { requireUser } from "@/db/session";
 import { hasRole } from "@/db/permissions";
+import { parseId } from "@/utils/parseId";
 
 type TeamDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -20,7 +21,11 @@ export default async function TeamDetailsPage({
   const canEditTeam = await hasRole(session.userId, ["ADMIN"]);
 
   const { id } = await params;
-  const teamId = Number(id);
+  const teamId = parseId(id);
+
+  if (teamId === null) {
+    notFound();
+  }
 
   const team = await getTeamDetails(teamId);
 

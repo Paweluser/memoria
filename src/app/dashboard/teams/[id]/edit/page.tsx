@@ -5,6 +5,7 @@ import { TeamForm } from "@/app/components/Form/TeamForm";
 import { getTeamById } from "@/db/queries/team";
 import { requireUser } from "@/db/session";
 import { hasRole } from "@/db/permissions";
+import { parseId } from "@/utils/parseId";
 
 type EditTeamPageProps = {
   params: Promise<{ id: string }>;
@@ -25,7 +26,13 @@ export default async function EditTeamPage({ params }: EditTeamPageProps) {
   }
 
   const { id } = await params;
-  const team = await getTeamById(Number(id));
+  const teamId = parseId(id);
+
+  if (teamId === null) {
+    notFound();
+  }
+
+  const team = await getTeamById(teamId);
 
   if (!team) {
     notFound();

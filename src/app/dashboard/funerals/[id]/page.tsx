@@ -13,6 +13,7 @@ import { formatCurrency } from "@/utils/formatCurrency";
 import { invoiceStatuses } from "@/constants/InvoiceStatuses";
 import { MarkInvoiceAsPaidForm } from "@/app/components/Form/MarkInvoiceAsPaidForm";
 import { getInvoiceStatus } from "@/utils/getInvoiceStatus";
+import { parseId } from "@/utils/parseId";
 
 type FuneralDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -25,7 +26,13 @@ export default async function FuneralDetailsPage({
   const canManageFuneral = await hasRole(session.userId, ["ADMIN", "MANAGER"]);
 
   const { id } = await params;
-  const funeral = await getCeremonyById(Number(id));
+  const funeralId = parseId(id);
+
+  if (funeralId === null) {
+    notFound();
+  }
+
+  const funeral = await getCeremonyById(funeralId);
 
   if (!funeral) {
     notFound();

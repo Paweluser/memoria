@@ -5,6 +5,7 @@ import { EmployeeForm } from "@/app/components/Form/EmployeeForm";
 import { getEmployeeById } from "@/db/queries/employee";
 import { requireUser } from "@/db/session";
 import { hasRole } from "@/db/permissions";
+import { parseId } from "@/utils/parseId";
 
 type EditEmployeePageProps = {
   params: Promise<{ id: string }>;
@@ -25,7 +26,13 @@ export default async function EditEmployeePage({ params }: EditEmployeePageProps
   }
 
   const { id } = await params;
-  const employee = await getEmployeeById(Number(id));
+  const employeeId = parseId(id);
+
+  if (employeeId === null) {
+    notFound();
+  }
+
+  const employee = await getEmployeeById(employeeId);
 
   if (!employee) {
     notFound();

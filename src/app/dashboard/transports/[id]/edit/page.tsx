@@ -6,6 +6,7 @@ import { getTransportById } from "@/db/queries/transport";
 import { getEmployeeList } from "@/db/queries/employee";
 import { requireUser } from "@/db/session";
 import { hasRole } from "@/db/permissions";
+import { parseId } from "@/utils/parseId";
 
 type EditTransportPageProps = {
   params: Promise<{ id: string }>;
@@ -26,7 +27,13 @@ export default async function EditTransportPage({ params }: EditTransportPagePro
   }
 
   const { id } = await params;
-  const transport = await getTransportById(Number(id));
+  const transportId = parseId(id);
+
+  if (transportId === null) {
+    notFound();
+  }
+
+  const transport = await getTransportById(transportId);
 
   if (!transport) {
     notFound();
