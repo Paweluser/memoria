@@ -15,6 +15,8 @@ import { invoiceStatuses } from "@/constants/InvoiceStatuses";
 import { MarkInvoiceAsPaidForm } from "@/app/components/Form/MarkInvoiceAsPaidForm";
 import { getInvoiceStatus } from "@/utils/getInvoiceStatus";
 import { parseId } from "@/utils/parseId";
+import { DetailSection } from "@/app/components/Details/DetailSection";
+import { DetailRow } from "@/app/components/Details/DetailRow";
 
 type FuneralDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -68,89 +70,63 @@ export default async function FuneralDetailsPage({
         }
       />
 
-      <div className="wrap-break-word">
-        <section className="space-y-2 border-b border-(--table-border) py-6">
-          <h3 className="mb-4 text-xl font-medium">Zmarły</h3>
+      <div className="divide-y divide-(--table-border) wrap-break-word">
+        <DetailSection title="Zmarły">
           {funeral.deceased ? (
             <>
-              <p>
-                <strong>Imię i nazwisko:</strong> {funeral.deceased.firstName}{" "}
-                {funeral.deceased.lastName}
-              </p>
-              <p>
-                <strong>Data urodzenia:</strong> {funeral.deceased.birthDate}
-              </p>
-              <p>
-                <strong>Data śmierci:</strong> {funeral.deceased.deathDate}
-              </p>
-              <p>
-                <strong>PESEL:</strong> {funeral.deceased.pesel}
-              </p>
-              <p>
-                <strong>Ubezpieczenie:</strong>{" "}
+              <DetailRow label="Imię i nazwisko">
+                {funeral.deceased.firstName} {funeral.deceased.lastName}
+              </DetailRow>
+              <DetailRow label="Data urodzenia">
+                {funeral.deceased.birthDate}
+              </DetailRow>
+              <DetailRow label="Data śmierci">
+                {funeral.deceased.deathDate}
+              </DetailRow>
+              <DetailRow label="PESEL">{funeral.deceased.pesel}</DetailRow>
+              <DetailRow label="Ubezpieczenie">
                 {funeral.deceased.insured ? "Tak" : "Nie"}
-              </p>
+              </DetailRow>
             </>
           ) : (
             <p>Brak danych zmarłego.</p>
           )}
-        </section>
+        </DetailSection>
 
-        <section className="space-y-2 border-b border-(--table-border) py-6">
-          <h3 className="mb-4 text-xl font-medium">Zleceniodawca</h3>
+        <DetailSection title="Zleceniodawca">
           {funeral.client ? (
             <>
-              <p>
-                <strong>Imię i nazwisko:</strong> {funeral.client.firstName}{" "}
-                {funeral.client.lastName}
-              </p>
-              <p>
-                <strong>Telefon:</strong> {funeral.client.phone}
-              </p>
-              <p>
-                <strong>Adres:</strong> {clientAddress || "Nie podano"}
-              </p>
+              <DetailRow label="Imię i nazwisko">
+                {funeral.client.firstName} {funeral.client.lastName}
+              </DetailRow>
+              <DetailRow label="Telefon">{funeral.client.phone}</DetailRow>
+              <DetailRow label="Adres">{clientAddress || "Nie podano"}</DetailRow>
               {funeral.client.companyName && (
-                <p>
-                  <strong>Firma:</strong> {funeral.client.companyName}
-                </p>
+                <DetailRow label="Firma">{funeral.client.companyName}</DetailRow>
               )}
               {funeral.client.nip && (
-                <p>
-                  <strong>NIP:</strong> {funeral.client.nip}
-                </p>
+                <DetailRow label="NIP">{funeral.client.nip}</DetailRow>
               )}
             </>
           ) : (
             <p>Brak danych zleceniodawcy.</p>
           )}
-        </section>
+        </DetailSection>
 
-        <section className="space-y-2 border-b border-(--table-border) py-6">
-          <h3 className="mb-4 text-xl font-medium">Ceremonia</h3>
-          <p>
-            <strong>Miasto:</strong> {funeral.city}
-          </p>
-          <p>
-            <strong>Data:</strong> {funeral.funeralDate}
-          </p>
-          <p>
-            <strong>Godzina ceremonii:</strong>{" "}
+        <DetailSection title="Ceremonia">
+          <DetailRow label="Miasto">{funeral.city}</DetailRow>
+          <DetailRow label="Data">{funeral.funeralDate}</DetailRow>
+          <DetailRow label="Godzina ceremonii">
             {funeral.funeralTime?.slice(0, 5) || "Nie podano"}
-          </p>
-          <p>
-            <strong>Wprowadzenie:</strong>{" "}
+          </DetailRow>
+          <DetailRow label="Wprowadzenie">
             {funeral.bringingInTime?.slice(0, 5) || "Nie podano"}
-          </p>
-          <p>
-            <strong>Pożegnanie:</strong>{" "}
+          </DetailRow>
+          <DetailRow label="Pożegnanie">
             {funeral.gatheringTime?.slice(0, 5) || "Nie podano"}
-          </p>
-          <p>
-            <strong>Rodzaj pochówku:</strong> {funeral.burialType}
-          </p>
-          <p>
-            <strong>Zespół:</strong>{" "}
+          </DetailRow>
+          <DetailRow label="Rodzaj pochówku">{funeral.burialType}</DetailRow>
+          <DetailRow label="Zespół">
             {funeral.team ? (
               <Link
                 href={`/dashboard/teams/${funeral.team.id}`}
@@ -161,19 +137,16 @@ export default async function FuneralDetailsPage({
             ) : (
               "Brak zespołu"
             )}
-          </p>
-        </section>
+          </DetailRow>
+        </DetailSection>
 
-        <section className="space-y-2 py-6">
-          <h3 className="mb-4 text-xl font-medium">Notatki</h3>
+        <DetailSection title="Notatki">
           <p className="whitespace-pre-wrap">
             {funeral.notes || "Brak notatek."}
           </p>
-        </section>
+        </DetailSection>
 
-        <section className="border-t border-(--table-border) py-6">
-          <h3 className="mb-4 text-xl font-medium">Kosztorys</h3>
-
+        <DetailSection title="Kosztorys">
           {funeral.estimateItems.length === 0 ? (
             <p>Nie dodano jeszcze produktów ani usług.</p>
           ) : (
@@ -199,11 +172,9 @@ export default async function FuneralDetailsPage({
               products={products}
             />
           )}
-        </section>
+        </DetailSection>
 
-        <section className="border-t border-(--table-border) py-6">
-          <h3 className="mb-4 text-xl font-medium">Faktura</h3>
-
+        <DetailSection title="Faktura">
           {funeral.invoice ? (
             <div className="space-y-2">
               <p>Numer: {funeral.invoice.invoiceNumber}</p>
@@ -228,7 +199,7 @@ export default async function FuneralDetailsPage({
           ) : (
             <p>Nie dodano faktury.</p>
           )}
-        </section>
+        </DetailSection>
       </div>
 
       <div className="mt-6 flex flex-wrap justify-center gap-4">
