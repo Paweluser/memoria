@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireUser } from "@/db/session";
 import { hasRole } from "@/db/permissions";
 import { addEstimateItem } from "@/db/queries/estimate";
-import { createInvoice } from "@/db/queries/invoice";
+import { createInvoice, markInvoiceAsPaid } from "@/db/queries/invoice";
 import {
   estimateItemSchema,
   invoiceSchema,
@@ -88,6 +88,35 @@ export async function createInvoiceAction(
     return {
       error: "Nie udało się dodać faktury. Sprawdź również, czy jej numer jest unikalny.",
     };
+  }
+
+  revalidatePath(`/dashboard/funerals/${ceremonyId}`);
+  revalidatePath("/dashboard/invoices");
+
+  return { error: null };
+}
+
+export async function markInvoiceAsPaidAction(
+  invoiceId: number,
+  ceremonyId: number,
+): Promise<SettlementFormState> {
+  const session = await requireUser();
+
+  try {
+    const canManage = await hasRole(session.userId, ["ADMIN", "MANAGER"]);
+
+    if (!canManage) {
+      return { error: "Nie masz uprawnień do zmiany statusu faktury." };
+    }
+
+    const result = await markInvoiceAsPaid(invoiceId);
+
+    if (result.error) {
+      return { error: result.error };
+    }
+  } catch (error) {
+    console.error("Błąd podczas zmiany statusu faktury:", error);
+    return { error: "Nie udało się oznaczyć faktury jako opłaconej." };
   }
 
   revalidatePath(`/dashboard/funerals/${ceremonyId}`);

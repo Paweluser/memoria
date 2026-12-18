@@ -2,6 +2,7 @@ import type { InvoiceTableData } from "@/types/invoiceTypes";
 import { invoiceStatuses } from "@/constants/InvoiceStatuses";
 import { formatDate } from "@/utils/formatDate";
 import { formatCurrency } from "@/utils/formatCurrency";
+import { getInvoiceStatus } from "@/utils/getInvoiceStatus";
 
 type InvoiceTableProps = {
   data: InvoiceTableData;
@@ -34,6 +35,10 @@ export function InvoiceTable({ data }: InvoiceTableProps) {
             data.map((invoice) => {
               const client = invoice.ceremony?.client;
               const deceased = invoice.ceremony?.deceased;
+              const status = getInvoiceStatus(
+                invoice.paymentStatus,
+                invoice.dueDate,
+              );
 
               return (
                 <tr
@@ -63,8 +68,7 @@ export function InvoiceTable({ data }: InvoiceTableProps) {
                   </td>
 
                   <td>
-                    {invoiceStatuses[invoice.paymentStatus] ??
-                      invoice.paymentStatus}
+                    {invoiceStatuses[status] ?? status}
                   </td>
                 </tr>
               );

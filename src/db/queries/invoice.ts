@@ -1,4 +1,4 @@
-import { count, eq, sql } from "drizzle-orm";
+import { and, count, eq, sql } from "drizzle-orm";
 import { db } from "../index";
 import { ceremonies, estimateItems, invoices } from "../schema";
 import type { InvoiceInput } from "@/db/validations/settlementSchema";
@@ -58,6 +58,25 @@ export async function createInvoice(
 
     return { error: null };
   });
+}
+
+export async function markInvoiceAsPaid(invoiceId: number) {
+  const [updated] = await db
+    .update(invoices)
+    .set({ paymentStatus: "PAID" })
+    .where(
+      and(
+        eq(invoices.id, invoiceId),
+        eq(invoices.paymentStatus, "PENDING"),
+      ),
+    )
+    .returning({ id: invoices.id });
+
+  if (!updated) {
+    return { error: "Faktura nie istnieje lub jest już opłacona." };
+  }
+
+  return { error: null };
 }
 
 export async function getInvoices(page = 1, pageSize = 10) {

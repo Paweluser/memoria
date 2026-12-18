@@ -11,6 +11,8 @@ import { CreateInvoiceForm } from "@/app/components/Form/CreateInvoiceForm";
 import { getProducts } from "@/db/queries/product";
 import { formatCurrency } from "@/utils/formatCurrency";
 import { invoiceStatuses } from "@/constants/InvoiceStatuses";
+import { MarkInvoiceAsPaidForm } from "@/app/components/Form/MarkInvoiceAsPaidForm";
+import { getInvoiceStatus } from "@/utils/getInvoiceStatus";
 
 type FuneralDetailsPageProps = {
   params: Promise<{ id: string }>;
@@ -33,6 +35,10 @@ export default async function FuneralDetailsPage({
     canManageFuneral && !funeral.invoice
       ? await getProducts()
       : [];
+
+  const invoiceStatus = funeral.invoice
+    ? getInvoiceStatus(funeral.invoice.paymentStatus, funeral.invoice.dueDate)
+    : "";
 
   const clientAddress = [
     funeral.client?.street,
@@ -198,9 +204,16 @@ export default async function FuneralDetailsPage({
               </p>
               <p>
                 Status:{" "}
-                {invoiceStatuses[funeral.invoice.paymentStatus] ??
-                  funeral.invoice.paymentStatus}
+                {invoiceStatuses[invoiceStatus] ?? invoiceStatus}
               </p>
+
+              {canManageFuneral &&
+                funeral.invoice.paymentStatus === "PENDING" && (
+                  <MarkInvoiceAsPaidForm
+                    invoiceId={funeral.invoice.id}
+                    ceremonyId={funeral.id}
+                  />
+                )}
             </div>
           ) : canManageFuneral && funeral.estimateItems.length > 0 ? (
             <CreateInvoiceForm ceremonyId={funeral.id} />
