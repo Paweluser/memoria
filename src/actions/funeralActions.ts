@@ -11,6 +11,7 @@ import { hasRole } from "@/db/permissions";
 import { deleteFuneral } from "@/db/queries/ceremony";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import type { GeneralFormState } from "@/types/formTypes";
 
 const createFuneralSchema = z.object({
   client: clientsSchema,
@@ -18,15 +19,9 @@ const createFuneralSchema = z.object({
   ceremony: ceremoniesSchema,
 });
 
-type DeleteFuneralFormState = {
-  errors: {
-    general?: string[];
-  };
-};
-
 export async function deleteFuneralAction(
   funeralId: number,
-): Promise<DeleteFuneralFormState> {
+): Promise<GeneralFormState> {
   const session = await requireUser();
 
   try {

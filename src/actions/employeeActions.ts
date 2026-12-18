@@ -18,6 +18,7 @@ import {
 } from "@/db/queries/employee";
 import { revalidatePath } from "next/cache";
 import z from "zod";
+import type { GeneralFormState } from "@/types/formTypes";
 
 type EmployeeFormState = {
   errors: z.inferFlattenedErrors<typeof employeeSchema>["fieldErrors"] & {
@@ -25,15 +26,9 @@ type EmployeeFormState = {
   };
 };
 
-type DeleteEmployeeFormState = {
-  errors: {
-    general?: string[];
-  };
-};
-
 export async function deleteEmployeeAction(
   employeeId: number,
-): Promise<DeleteEmployeeFormState> {
+): Promise<GeneralFormState> {
   const session = await requireUser();
   let teamId: number | null = null;
 

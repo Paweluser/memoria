@@ -2,34 +2,43 @@
 
 import { useActionState, useState } from "react";
 import { Trash2 } from "lucide-react";
-import { deleteEmployeeAction } from "@/actions/employeeActions";
 import { AppBtn } from "@/app/components/AppBtn";
 import { Modal } from "@/app/components/Modal";
 import { FormError } from "./UI/FormError";
+import type { GeneralFormState } from "@/types/formTypes";
 
-type DeleteEmployeeFormProps = {
-  employeeId: number;
+type ConfirmDeleteFormProps = {
+  action: () => Promise<GeneralFormState>;
+  title: string;
+  iconTitle?: string;
 };
 
-export function DeleteEmployeeForm({ employeeId }: DeleteEmployeeFormProps) {
+export function ConfirmDeleteForm({
+  action,
+  title,
+  iconTitle,
+}: ConfirmDeleteFormProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const action = deleteEmployeeAction.bind(null, employeeId);
   const [state, formAction, isPending] = useActionState(action, { errors: {} });
 
   return (
     <>
-      <button
-        type="button"
-        title="Usuń konto pracownika"
-        onClick={() => setIsOpen(true)}
-        className="inline-flex cursor-pointer rounded p-1 hover:text-(--accent-color)"
-      >
-        <Trash2 className="size-5" />
-      </button>
+      {iconTitle ? (
+        <button
+          type="button"
+          title={iconTitle}
+          onClick={() => setIsOpen(true)}
+          className="inline-flex cursor-pointer rounded p-1 hover:text-(--accent-color)"
+        >
+          <Trash2 className="size-5" />
+        </button>
+      ) : (
+        <AppBtn onClick={() => setIsOpen(true)}>Usuń</AppBtn>
+      )}
 
       {isOpen && (
         <Modal
-          title="Czy na pewno chcesz usunąć danego pracownika?"
+          title={title}
           onClose={() => setIsOpen(false)}
           isPending={isPending}
         >

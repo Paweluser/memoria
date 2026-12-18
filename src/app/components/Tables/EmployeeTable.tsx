@@ -1,6 +1,7 @@
 import { EmployeeTableData } from "@/types/employeeTypes";
 import { RemoveEmployeeForm } from "@/app/components/Form/RemoveEmployeeForm";
-import { DeleteEmployeeForm } from "@/app/components/Form/DeleteEmployeeForm";
+import { ConfirmDeleteForm } from "@/app/components/Form/ConfirmDeleteForm";
+import { deleteEmployeeAction } from "@/actions/employeeActions";
 import Link from "next/link";
 import { Pencil } from "lucide-react";
 
@@ -58,7 +59,11 @@ export function EmployeeTable({
               {canDelete && (
                 <td>
                   {employee.id !== currentUserId && (
-                    <DeleteEmployeeForm employeeId={employee.id} />
+                    <ConfirmDeleteForm
+                      action={deleteEmployeeAction.bind(null, employee.id)}
+                      title="Czy na pewno chcesz usunąć danego pracownika?"
+                      iconTitle="Usuń konto pracownika"
+                    />
                   )}
                 </td>
               )}

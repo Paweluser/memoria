@@ -13,6 +13,7 @@ import { assignEmployeeToTeam, removeEmployeeFromTeam } from "@/db/queries/emplo
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import z from "zod";
+import type { GeneralFormState } from "@/types/formTypes";
 
 type TeamFormState = {
     errors: z.inferFlattenedErrors<typeof teamSchema>["fieldErrors"] & {
@@ -22,12 +23,6 @@ type TeamFormState = {
 
 type AssignEmployeeFormState = {
     errors: z.inferFlattenedErrors<typeof assignEmployeeSchema>["fieldErrors"] & {
-        general?: string[];
-    };
-};
-
-type GeneralFormState = {
-    errors: {
         general?: string[];
     };
 };

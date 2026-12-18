@@ -9,6 +9,7 @@ import { deleteTransport, updateTransport } from "@/db/queries/transport";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import z from "zod";
+import type { GeneralFormState } from "@/types/formTypes";
 
 type TransportFormState = {
   errors: z.inferFlattenedErrors<typeof transportSchema>["fieldErrors"] & {
@@ -16,15 +17,9 @@ type TransportFormState = {
   };
 };
 
-type DeleteTransportFormState = {
-  errors: {
-    general?: string[];
-  };
-};
-
 export async function deleteTransportAction(
   transportId: number,
-): Promise<DeleteTransportFormState> {
+): Promise<GeneralFormState> {
   const session = await requireUser();
 
   try {

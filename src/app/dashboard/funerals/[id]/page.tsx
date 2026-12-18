@@ -5,7 +5,8 @@ import { PageHeader } from "@/app/components/DashboardLayout/PageHeader";
 import { getCeremonyById } from "@/db/queries/ceremony";
 import { requireUser } from "@/db/session";
 import { hasRole } from "@/db/permissions";
-import { DeleteFuneralForm } from "@/app/components/Form/DeleteFuneralForm";
+import { ConfirmDeleteForm } from "@/app/components/Form/ConfirmDeleteForm";
+import { deleteFuneralAction } from "@/actions/funeralActions";
 import { AddEstimateItemForm } from "@/app/components/Form/AddEstimateItemForm";
 import { CreateInvoiceForm } from "@/app/components/Form/CreateInvoiceForm";
 import { getProducts } from "@/db/queries/product";
@@ -232,7 +233,12 @@ export default async function FuneralDetailsPage({
 
       <div className="mt-6 flex flex-wrap justify-center gap-4">
         <AppLink href="/dashboard/funerals">Wróć do listy pogrzebów</AppLink>
-        {canManageFuneral && <DeleteFuneralForm funeralId={funeral.id} />}
+        {canManageFuneral && (
+          <ConfirmDeleteForm
+            action={deleteFuneralAction.bind(null, funeral.id)}
+            title="Czy na pewno chcesz usunąć dany pogrzeb?"
+          />
+        )}
       </div>
     </>
   );

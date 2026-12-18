@@ -1,7 +1,8 @@
 import { TransportTableData } from "@/types/transportsTypes";
 import Link from "next/link";
 import { Pencil } from "lucide-react";
-import { DeleteTransportForm } from "@/app/components/Form/DeleteTransportForm";
+import { ConfirmDeleteForm } from "@/app/components/Form/ConfirmDeleteForm";
+import { deleteTransportAction } from "@/actions/transportActions";
 
 type TransportTableProps = {
   data: TransportTableData;
@@ -57,7 +58,11 @@ export function TransportTable({ data, canEdit = false }: TransportTableProps) {
                     </Link>
                   </td>
                   <td>
-                    <DeleteTransportForm transportId={transport.id} />
+                    <ConfirmDeleteForm
+                      action={deleteTransportAction.bind(null, transport.id)}
+                      title="Czy na pewno chcesz usunąć dany przewóz?"
+                      iconTitle="Usuń przewóz"
+                    />
                   </td>
                 </>
               )}
